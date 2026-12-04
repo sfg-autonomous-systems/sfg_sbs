@@ -42,7 +42,9 @@ SFG_SBS_DEFINE_COMMAND(BatteryStatus,           0x16,   Word,           ReadOnly
 SFG_SBS_DEFINE_COMMAND(CycleCount,              0x17,   UnsignedInt,    ReadOnly,  0x0000,    false)
 SFG_SBS_DEFINE_COMMAND(DesignCapacity,          0x18,   UnsignedInt,    ReadOnly,  0x0000,    false)
 SFG_SBS_DEFINE_COMMAND(DesignVoltage,           0x19,   UnsignedInt,    ReadOnly,  0x0000,    false)
-SFG_SBS_DEFINE_COMMAND(SpecificationInfo,       0x1A,   UnsignedInt,    ReadOnly,  0x0010,    false)
+// The default value of SpecificationInfo below encodes version 1.1 without PEC support, revision 1, and no
+// VScale/IPScale scaling (see §5.1.25).
+SFG_SBS_DEFINE_COMMAND(SpecificationInfo,       0x1A,   UnsignedInt,    ReadOnly,  0x0021,    false)
 SFG_SBS_DEFINE_COMMAND(ManufactureDate,         0x1B,   UnsignedInt,    ReadOnly,  0x0000,    false)
 SFG_SBS_DEFINE_COMMAND(SerialNumber,            0x1C,   UnsignedInt,    ReadOnly,  0x0000,    false)
 // The specification does not mandate a well-defined default value for below String commands.
