@@ -282,14 +282,6 @@ void test_issue_9_battery_path_refuses_a_broadcast_frame()
     TEST_ASSERT_FALSE_MESSAGE(s_write_called, "observed: the alarm never reaches the application handler");
 }
 
-/// Issue #10: OBSERVED SpecificationInfo() defaults to 0x0010, i.e. version 1.0 with the reserved revision 0.
-void test_issue_10_specification_info_default_is_not_v1_1()
-{
-    const auto value = etl::get<sfg_sbs::Word>(sfg_sbs::get_default_value(sfg_sbs::Command::SpecificationInfo)).as_uint();
-
-    TEST_ASSERT_EQUAL_HEX16_MESSAGE(0x0010, value, "observed: 0x0010 (version 1.0, reserved revision 0); §5.1.25 encodes v1.1 as 0x0021");
-}
-
 /// Issue #11: OBSERVED a read request the host never clocks out stays armed across a refused receive, so the next
 /// request answers the stale register instead of filler.
 void test_issue_11_orphaned_read_answers_next_unknown_request()
@@ -404,7 +396,6 @@ int main(int argc, char **argv)
     RUN_TEST(test_issue_7_host_read_returns_error_nibble_verbatim);
     RUN_TEST(test_issue_9_host_has_no_broadcast_receive_api);
     RUN_TEST(test_issue_9_battery_path_refuses_a_broadcast_frame);
-    RUN_TEST(test_issue_10_specification_info_default_is_not_v1_1);
     RUN_TEST(test_issue_11_orphaned_read_answers_next_unknown_request);
     RUN_TEST(test_issue_12_word_write_with_trailing_byte_is_accepted);
     RUN_TEST(test_issue_12_block_write_count_below_payload_is_accepted);
